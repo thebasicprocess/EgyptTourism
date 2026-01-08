@@ -44,7 +44,6 @@ export default function PaymentForm({
     setError('');
     setIsProcessing(true);
 
-    // Validate inputs
     const cleanCardNumber = cardNumber.replace(/\s/g, '');
 
     if (cleanCardNumber.length < 13) {
@@ -71,21 +70,15 @@ export default function PaymentForm({
       return;
     }
 
-    // Simulate payment processing (demo mode)
-    // In production, this would create a Stripe PaymentIntent
     try {
-      // Simulate API call delay
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
-      // Check for test card numbers
       if (cleanCardNumber === '4000000000000002') {
-        // Test decline card
         setError('Your card was declined. Please try a different card.');
         setIsProcessing(false);
         return;
       }
 
-      // Generate a demo payment intent ID
       const demoPaymentIntentId = `pi_demo_${Date.now()}_${Math.random()
         .toString(36)
         .substr(2, 9)}`;
@@ -98,12 +91,12 @@ export default function PaymentForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {/* Demo Notice */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <div className="flex items-start">
+      <div className="bg-amber-50 border border-amber-100 rounded-xl p-4">
+        <div className="flex items-start gap-3">
           <svg
-            className="w-5 h-5 text-blue-500 mt-0.5 mr-3"
+            className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0"
             fill="currentColor"
             viewBox="0 0 20 20"
           >
@@ -114,9 +107,9 @@ export default function PaymentForm({
             />
           </svg>
           <div>
-            <h4 className="text-sm font-medium text-blue-800">Demo Mode</h4>
-            <p className="text-sm text-blue-700 mt-1">
-              Use test card: <code className="bg-blue-100 px-1 rounded">4242 4242 4242 4242</code>
+            <h4 className="text-sm font-medium text-amber-800">Demo Mode</h4>
+            <p className="text-xs text-amber-700 mt-1">
+              Use test card: <code className="bg-amber-100 px-1.5 py-0.5 rounded font-mono">4242 4242 4242 4242</code>
               <br />
               Any future date and any 3-digit CVC.
             </p>
@@ -125,10 +118,10 @@ export default function PaymentForm({
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <div className="flex items-center">
+        <div className="bg-red-50 border border-red-100 rounded-xl p-4">
+          <div className="flex items-center gap-2">
             <svg
-              className="w-5 h-5 text-red-500 mr-2"
+              className="w-4 h-4 text-red-500 flex-shrink-0"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -146,7 +139,7 @@ export default function PaymentForm({
       <div>
         <label
           htmlFor="cardName"
-          className="block text-sm font-medium text-gray-700 mb-1"
+          className="block text-sm font-medium text-stone-700 mb-1.5"
         >
           Cardholder Name
         </label>
@@ -155,7 +148,7 @@ export default function PaymentForm({
           id="cardName"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-colors"
+          className="input-field"
           placeholder="John Smith"
           disabled={isProcessing}
         />
@@ -164,7 +157,7 @@ export default function PaymentForm({
       <div>
         <label
           htmlFor="cardNumber"
-          className="block text-sm font-medium text-gray-700 mb-1"
+          className="block text-sm font-medium text-stone-700 mb-1.5"
         >
           Card Number
         </label>
@@ -175,13 +168,13 @@ export default function PaymentForm({
             value={cardNumber}
             onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
             maxLength={19}
-            className="w-full px-4 py-3 pl-12 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-colors"
+            className="input-field pl-11"
             placeholder="4242 4242 4242 4242"
             disabled={isProcessing}
           />
           <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
             <svg
-              className="w-6 h-6 text-gray-400"
+              className="w-5 h-5 text-stone-400"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -189,7 +182,7 @@ export default function PaymentForm({
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
+                strokeWidth={1.5}
                 d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
               />
             </svg>
@@ -201,7 +194,7 @@ export default function PaymentForm({
         <div>
           <label
             htmlFor="expiry"
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className="block text-sm font-medium text-stone-700 mb-1.5"
           >
             Expiry Date
           </label>
@@ -211,7 +204,7 @@ export default function PaymentForm({
             value={expiry}
             onChange={(e) => setExpiry(formatExpiry(e.target.value))}
             maxLength={5}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-colors"
+            className="input-field"
             placeholder="MM/YY"
             disabled={isProcessing}
           />
@@ -219,7 +212,7 @@ export default function PaymentForm({
         <div>
           <label
             htmlFor="cvc"
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className="block text-sm font-medium text-stone-700 mb-1.5"
           >
             CVC
           </label>
@@ -229,18 +222,18 @@ export default function PaymentForm({
             value={cvc}
             onChange={(e) => setCvc(e.target.value.replace(/\D/g, '').slice(0, 4))}
             maxLength={4}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-colors"
+            className="input-field"
             placeholder="123"
             disabled={isProcessing}
           />
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-4 border-t">
+      <div className="flex items-center justify-between pt-4 border-t border-stone-100">
         <button
           type="button"
           onClick={onCancel}
-          className="px-6 py-3 text-gray-700 hover:text-gray-900 font-medium transition-colors"
+          className="px-5 py-2.5 text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors"
           disabled={isProcessing}
         >
           Back
@@ -248,12 +241,12 @@ export default function PaymentForm({
         <button
           type="submit"
           disabled={isProcessing}
-          className="px-8 py-3 bg-gold-600 hover:bg-gold-700 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          className="px-6 py-2.5 bg-stone-900 hover:bg-stone-800 text-white font-medium rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center text-sm"
         >
           {isProcessing ? (
             <>
               <svg
-                className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -280,9 +273,9 @@ export default function PaymentForm({
         </button>
       </div>
 
-      <div className="flex items-center justify-center text-sm text-gray-500 pt-4">
+      <div className="flex items-center justify-center text-xs text-stone-400 pt-2">
         <svg
-          className="w-4 h-4 mr-2 text-green-500"
+          className="w-3.5 h-3.5 mr-1.5 text-green-500"
           fill="currentColor"
           viewBox="0 0 20 20"
         >

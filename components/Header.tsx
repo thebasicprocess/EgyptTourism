@@ -1,55 +1,81 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/90 backdrop-blur-md shadow-sm'
+          : 'bg-transparent'
+      }`}
+    >
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 md:h-20">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
-              <svg
-                className="w-8 h-8 text-gold-600"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 2L2 22h20L12 2zm0 4l7 14H5l7-14z" />
-              </svg>
-              <span className="text-xl font-bold text-gray-900">
-                Egypt<span className="text-gold-600">Tourism</span>
+            <Link href="/" className="flex items-center space-x-2 group">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                isScrolled ? 'bg-stone-900' : 'bg-white/20 backdrop-blur-sm'
+              }`}>
+                <svg
+                  className={`w-5 h-5 transition-colors ${
+                    isScrolled ? 'text-white' : 'text-white'
+                  }`}
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 2L2 22h20L12 2z" />
+                </svg>
+              </div>
+              <span className={`text-lg font-semibold tracking-tight transition-colors ${
+                isScrolled ? 'text-stone-900' : 'text-white'
+              }`}>
+                Egypt
               </span>
             </Link>
           </div>
 
           {/* Desktop menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link
-              href="/"
-              className="text-gray-700 hover:text-gold-600 transition-colors"
-            >
-              Activities
-            </Link>
-            <Link
-              href="/#about"
-              className="text-gray-700 hover:text-gold-600 transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/#contact"
-              className="text-gray-700 hover:text-gold-600 transition-colors"
-            >
-              Contact
-            </Link>
+          <div className="hidden md:flex items-center space-x-1">
+            {[
+              { href: '/#activities', label: 'Explore' },
+              { href: '/#about', label: 'About' },
+              { href: '/#contact', label: 'Contact' },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  isScrolled
+                    ? 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
             <Link
               href="/admin"
-              className="text-gray-500 hover:text-gray-700 text-sm transition-colors"
+              className={`ml-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                isScrolled
+                  ? 'bg-stone-900 text-white hover:bg-stone-800'
+                  : 'bg-white text-stone-900 hover:bg-white/90'
+              }`}
             >
-              Admin
+              Dashboard
             </Link>
           </div>
 
@@ -57,7 +83,12 @@ export default function Header() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-700 hover:text-gold-600"
+              className={`p-2 rounded-lg transition-colors ${
+                isScrolled
+                  ? 'text-stone-700 hover:bg-stone-100'
+                  : 'text-white hover:bg-white/10'
+              }`}
+              aria-label="Toggle menu"
             >
               <svg
                 className="w-6 h-6"
@@ -69,14 +100,14 @@ export default function Header() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={1.5}
                     d="M6 18L18 6M6 6l12 12"
                   />
                 ) : (
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={1.5}
                     d="M4 6h16M4 12h16M4 18h16"
                   />
                 )}
@@ -87,36 +118,24 @@ export default function Header() {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t">
-            <div className="flex flex-col space-y-4">
-              <Link
-                href="/"
-                className="text-gray-700 hover:text-gold-600 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Activities
-              </Link>
-              <Link
-                href="/#about"
-                className="text-gray-700 hover:text-gold-600 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                About
-              </Link>
-              <Link
-                href="/#contact"
-                className="text-gray-700 hover:text-gold-600 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact
-              </Link>
-              <Link
-                href="/admin"
-                className="text-gray-500 hover:text-gray-700 text-sm transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Admin Dashboard
-              </Link>
+          <div className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-stone-100 shadow-lg animate-fade-in">
+            <div className="px-4 py-4 space-y-1">
+              {[
+                { href: '/', label: 'Home' },
+                { href: '/#activities', label: 'Explore' },
+                { href: '/#about', label: 'About' },
+                { href: '/#contact', label: 'Contact' },
+                { href: '/admin', label: 'Dashboard' },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block px-4 py-3 rounded-xl text-stone-700 hover:bg-stone-50 font-medium transition-colors"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
           </div>
         )}
